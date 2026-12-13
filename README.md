@@ -8,6 +8,8 @@ The supplied Mahalakshmi crest is included in the About section. It was tightly 
 
 The Kidswear collection card uses the supplied portrait, lightly sharpened and upscaled to 1584 × 2400. Its image crop favors the child and outfit while preserving the original photo.
 
+The Maggam embroidery and Kurta set cards use free-to-use stock photos: [Ksenia Yakovleva on Unsplash](https://unsplash.com/photos/a-close-up-of-a-embroidery-on-a-black-cloth-with-a-pair-of-scissors-GkwoMPCmwDs) and [Xena Fashion on Pexels](https://www.pexels.com/photo/a-model-wearing-traditional-kurta-and-dupatta-set-20788501/).
+
 ## Run locally
 
 This is a dependency-free static site. Open `index.html` in a browser, or serve the folder with any static web server.
