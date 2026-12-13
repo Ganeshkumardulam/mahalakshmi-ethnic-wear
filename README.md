@@ -4,6 +4,8 @@ A responsive, editorial-style storefront for Mahalakshmi Ethnic Wear. The curren
 
 The page includes scroll-triggered section reveals, staggered collection cards, a staged hero entrance, gently moving craft imagery, a floating WhatsApp button, and small hover details. Motion is disabled for visitors who request reduced motion in their device settings.
 
+The supplied Mahalakshmi crest is included in the About section. It was tightly cropped, upscaled to 1488 × 1488, and lightly sharpened while preserving the original lettering and artwork. The enquiry form also includes lehenga, dress material, and custom stitching options shown in the crest.
+
 ## Run locally
 
 This is a dependency-free static site. Open `index.html` in a browser, or serve the folder with any static web server.

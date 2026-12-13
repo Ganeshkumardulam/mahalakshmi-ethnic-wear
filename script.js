@@ -29,7 +29,7 @@ nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =>
 document.querySelector('#year').textContent = new Date().getFullYear();
 
 const revealItems = document.querySelectorAll(
-  '.intro-copy, .intro-stamp, .section-heading, .collection-card, .collections-foot, .craft-image, .craft-copy, .bulk-emblem, .bulk > div:nth-child(2), .bulk-right, .enquire-info, .enquiry-form, .visit-heading, .visit-info, .visit-map',
+  '.intro-copy, .brand-emblem, .section-heading, .collection-card, .collections-foot, .craft-image, .craft-copy, .bulk-emblem, .bulk > div:nth-child(2), .bulk-right, .enquire-info, .enquiry-form, .visit-heading, .visit-info, .visit-map',
 );
 
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
