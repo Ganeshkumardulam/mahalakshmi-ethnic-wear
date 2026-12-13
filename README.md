@@ -6,6 +6,8 @@ The page includes scroll-triggered section reveals, staggered collection cards, 
 
 The supplied Mahalakshmi crest is included in the About section. It was tightly cropped, upscaled to 1488 × 1488, and lightly sharpened while preserving the original lettering and artwork. The enquiry form also includes lehenga, dress material, and custom stitching options shown in the crest.
 
+The Kidswear collection card uses the supplied portrait, lightly sharpened and upscaled to 1584 × 2400. Its image crop favors the child and outfit while preserving the original photo.
+
 ## Run locally
 
 This is a dependency-free static site. Open `index.html` in a browser, or serve the folder with any static web server.
@@ -22,4 +24,4 @@ The enquiry form has optional fields for name, garment/service, design details, 
 
 ## Before publishing
 
-Replace the sample editorial photography with the business's own approved product and studio photos. The current photography is loaded from Unsplash. This is a showcase and enquiry site, not an ecommerce checkout.
+Replace any remaining sample editorial photography with the business's own approved product and studio photos. The hero and several collection images use Unsplash; the crest and Kidswear photo are local assets. This is a showcase and enquiry site, not an ecommerce checkout.
