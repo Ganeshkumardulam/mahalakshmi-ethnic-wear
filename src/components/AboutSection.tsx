@@ -20,11 +20,11 @@ function FloatingPortraitCard({
   className?: string;
   parallaxY: ReturnType<typeof useTransform<number, number>>;
 }) {
-  const { reducedMotion } = usePerformanceTier();
+  const { reducedMotion, isTouchDevice } = usePerformanceTier();
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (reducedMotion || e.pointerType !== "mouse") return;
+    if (reducedMotion || isTouchDevice || e.pointerType !== "mouse") return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
@@ -33,7 +33,7 @@ function FloatingPortraitCard({
 
   return (
     <motion.div
-      style={reducedMotion ? undefined : { y: parallaxY }}
+      style={reducedMotion || isTouchDevice ? undefined : { y: parallaxY }}
       onPointerMove={handleMove}
       onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
       className={`group relative overflow-hidden border border-[#D9B26F]/35 bg-[#2A1018] shadow-[0_24px_60px_rgba(42,16,24,0.18)] transition-transform duration-300 ease-out ${className ?? ""}`}

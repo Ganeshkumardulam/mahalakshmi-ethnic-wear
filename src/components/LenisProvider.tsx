@@ -9,25 +9,34 @@ import { usePerformanceTier } from "@/hooks/usePerformanceTier";
 gsap.registerPlugin(ScrollTrigger);
 
 export function LenisProvider({ children }: { children: React.ReactNode }) {
-  const { reducedMotion } = usePerformanceTier();
+  const { reducedMotion, isTouchDevice, ready } = usePerformanceTier();
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (reducedMotion) {
+    if (!ready) return;
+
+    // On mobile/touch or reduced-motion, keep native OS momentum scroll for zero lag
+    if (reducedMotion || isTouchDevice) {
+      let ticking = false;
       const onScroll = () => {
-        const doc = document.documentElement;
-        const max = doc.scrollHeight - window.innerHeight;
-        setProgress(max > 0 ? window.scrollY / max : 0);
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - window.innerHeight;
+          setProgress(max > 0 ? window.scrollY / max : 0);
+        });
       };
+      onScroll();
       window.addEventListener("scroll", onScroll, { passive: true });
       return () => window.removeEventListener("scroll", onScroll);
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.4,
     });
 
     lenis.on("scroll", (e: { progress?: number }) => {
@@ -48,7 +57,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
-  }, [reducedMotion]);
+  }, [ready, reducedMotion, isTouchDevice]);
 
   return (
     <>

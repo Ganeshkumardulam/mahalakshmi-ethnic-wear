@@ -69,10 +69,10 @@ export function Navbar() {
 
       {/* Sticky Glassmorphism Navbar */}
       <div
-        className={`transition-all duration-500 ${
+        className={`transition-all duration-300 ${
           scrolled
-            ? "border-b border-[#D9B26F]/30 bg-[#2A1018]/86 py-2.5 shadow-[0_14px_40px_rgba(20,8,12,0.38)] backdrop-blur-xl"
-            : "border-b border-[#F8F3EC]/12 bg-[#2A1018]/35 py-4 backdrop-blur-md"
+            ? "border-b border-[#D9B26F]/30 bg-[#2A1018]/95 py-2.5 shadow-[0_14px_40px_rgba(20,8,12,0.38)] lg:bg-[#2A1018]/86 lg:backdrop-blur-xl"
+            : "border-b border-[#F8F3EC]/12 bg-[#2A1018]/75 py-4 lg:bg-[#2A1018]/35 lg:backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">

@@ -12,7 +12,7 @@ interface KidsSectionProps {
 
 export function KidsSection({ onSelectInterest }: KidsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const { reducedMotion } = usePerformanceTier();
+  const { reducedMotion, isTouchDevice } = usePerformanceTier();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -21,6 +21,7 @@ export function KidsSection({ onSelectInterest }: KidsSectionProps) {
 
   const imageY = useTransform(scrollYProgress, [0, 1], [35, -35]);
   const frameY = useTransform(scrollYProgress, [0, 1], [-22, 26]);
+  const disableParallax = reducedMotion || isTouchDevice;
 
   return (
     <section
@@ -33,7 +34,7 @@ export function KidsSection({ onSelectInterest }: KidsSectionProps) {
         <div className="relative mx-auto w-full max-w-[480px]">
           {/* Floating rotating antique gold lotus/star emblem */}
           <motion.div
-            style={reducedMotion ? undefined : { y: frameY }}
+            style={disableParallax ? undefined : { y: frameY }}
             aria-hidden="true"
             className="pointer-events-none absolute -top-7 -left-7 z-20 flex h-20 w-20 items-center justify-center rounded-full border border-[#D9B26F]/70 bg-[#4A1028] text-[#F3DFB8] shadow-[0_12px_30px_rgba(42,16,24,0.28)]"
           >
@@ -60,14 +61,14 @@ export function KidsSection({ onSelectInterest }: KidsSectionProps) {
 
           {/* Offset Gold Decorative Frame */}
           <motion.div
-            style={reducedMotion ? undefined : { y: frameY }}
+            style={disableParallax ? undefined : { y: frameY }}
             className="pointer-events-none absolute inset-0 translate-x-4 translate-y-4 border border-[#D9B26F]/65 sm:translate-x-5 sm:translate-y-5"
             aria-hidden="true"
           />
 
           {/* Main Portrait */}
           <motion.div
-            style={reducedMotion ? undefined : { y: imageY }}
+            style={disableParallax ? undefined : { y: imageY }}
             className="group relative aspect-[4/5] overflow-hidden bg-[#D9C9B8] shadow-[0_24px_60px_rgba(42,16,24,0.18)]"
             data-cursor="View"
           >

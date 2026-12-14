@@ -44,7 +44,7 @@ function CollectionCard({
 
   return (
     <motion.div
-      style={reducedMotion ? undefined : { y: staggerY }}
+      style={reducedMotion || isTouchDevice ? undefined : { y: staggerY }}
       initial={reducedMotion ? undefined : { opacity: 0, y: 36 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}

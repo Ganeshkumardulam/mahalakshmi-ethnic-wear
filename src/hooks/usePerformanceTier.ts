@@ -6,18 +6,20 @@ export interface PerformanceTier {
   reducedMotion: boolean;
   allowWebGL: boolean;
   isTouchDevice: boolean;
+  saveData: boolean;
   ready: boolean;
 }
 
 /**
- * Detects prefers-reduced-motion, pointer capability, and hardware concurrency
- * so low-end / mobile devices fall back cleanly from heavy 3D WebGL to CSS particles.
+ * Detects prefers-reduced-motion, touch/mobile screens, data-saver mode,
+ * and hardware concurrency so mobile & low-end devices stay silky fast.
  */
 export function usePerformanceTier(): PerformanceTier {
   const [tier, setTier] = useState<PerformanceTier>({
     reducedMotion: false,
     allowWebGL: false,
-    isTouchDevice: false,
+    isTouchDevice: true,
+    saveData: false,
     ready: false,
   });
 
@@ -27,15 +29,24 @@ export function usePerformanceTier(): PerformanceTier {
 
     const evaluate = () => {
       const reducedMotion = motionQuery.matches;
-      const isMobileWidth = window.innerWidth < 768;
+      const isMobileWidth = window.innerWidth < 1024;
       const isTouchDevice = pointerQuery.matches || isMobileWidth;
 
+      const nav = navigator as Navigator & {
+        deviceMemory?: number;
+        connection?: { saveData?: boolean; effectiveType?: string };
+      };
       const cores = navigator.hardwareConcurrency ?? 8;
-      const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
+      const memory = nav.deviceMemory ?? 8;
+      const saveData = Boolean(
+        nav.connection?.saveData ||
+          nav.connection?.effectiveType === "2g" ||
+          nav.connection?.effectiveType === "slow-2g"
+      );
       const isLowEnd = cores <= 2 || memory <= 2;
 
       let webglSupported = false;
-      if (!reducedMotion && !isLowEnd && !isMobileWidth) {
+      if (!reducedMotion && !isLowEnd && !isTouchDevice && !saveData) {
         try {
           const canvas = document.createElement("canvas");
           webglSupported = Boolean(
@@ -50,6 +61,7 @@ export function usePerformanceTier(): PerformanceTier {
         reducedMotion,
         allowWebGL: webglSupported,
         isTouchDevice,
+        saveData,
         ready: true,
       });
     };
