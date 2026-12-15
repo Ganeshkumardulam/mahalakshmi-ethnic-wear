@@ -4,20 +4,18 @@ A responsive, editorial storefront for Mahalakshmi Ethnic Wear, built as a depen
 
 ## Run locally
 
-Open `index.html` in a browser or serve this folder with any static web server. For example:
+This is a Next.js site. See [SETUP.md](SETUP.md):
 
 ```powershell
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open `http://localhost:8000`.
+Then open `http://localhost:3000`. Edit content in `src/config/siteConfig.ts` and `src/config/showcase.ts`.
 
-## Architecture
+## What's on the page
 
-- `index.html` contains the page sections and accessible media markup.
-- `styles.css`, `contrast.css`, `motion.css`, `brand-art.css` and `premium.css` provide the design system, responsive layout and motion details.
-- `script.js` handles the mobile navigation, WhatsApp enquiry form, scroll reveals, reduced-motion behavior, the muted hero video and subtle collection-card tilt.
-- The site has no framework, build step, checkout or invented product prices. The collection cards lead to the custom enquiry form.
+Hero reel with WebGL silk & gold dust → temple-arch edits → 3D "Try the look" cover-flow → flip-card colours → kidswear → curved 3D reel arc (tap for full screen with sound) → Boutique Akka film wall → craft, why us, bulk orders (3D gold coin), WhatsApp enquiry form, visit. Built mobile-first: everything works with swipe and tap, and 3D runs in a lighter mode on phones.
 
 ## Brand and contact
 

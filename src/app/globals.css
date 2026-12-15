@@ -185,3 +185,92 @@ html[data-theme="evening"] {
     background: none;
   }
 }
+
+/* ───────────── 3D showcase helpers ───────────── */
+
+/* Rounded temple arch (works with borders, unlike clip-path) */
+.arch-clip {
+  border-radius: 50% 50% 16px 16px / 26% 26% 16px 16px;
+}
+
+/* Pointed gopuram / Mughal arch window — an SVG mask so the photo is cut into the shape */
+.gopuram-mask {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 160' preserveAspectRatio='none'%3E%3Cpath d='M50 0 C53 10 60 14 68 20 C86 32 100 44 100 64 L100 160 L0 160 L0 64 C0 44 14 32 32 20 C40 14 47 10 50 0 Z' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 160' preserveAspectRatio='none'%3E%3Cpath d='M50 0 C53 10 60 14 68 20 C86 32 100 44 100 64 L100 160 L0 160 L0 64 C0 44 14 32 32 20 C40 14 47 10 50 0 Z' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Gold section ticker */
+@keyframes ticker-x {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.animate-ticker {
+  animation: ticker-x 38s linear infinite;
+}
+
+/* Film wall columns: vertical on desktop, horizontal rows on phones */
+@keyframes col-up {
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+@keyframes col-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.animate-col-up {
+  animation: col-up 40s linear infinite;
+}
+.animate-col-down {
+  animation: col-down 40s linear infinite;
+}
+@keyframes row-left {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes row-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.animate-row-left {
+  animation: row-left 32s linear infinite;
+}
+.animate-row-right {
+  animation: row-right 32s linear infinite;
+}
+
+.text-gradient-wine {
+  background: linear-gradient(100deg, #7a1e3f 0%, #a8463a 45%, #c8923f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker,
+  .animate-col-up,
+  .animate-col-down,
+  .animate-row-left,
+  .animate-row-right {
+    animation: none !important;
+  }
+}

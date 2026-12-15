@@ -12,7 +12,7 @@ interface PointerRef {
 /**
  * Translucent shader-driven silk fabric ribbon reacting softly to mouse movement.
  */
-function FlowingSilkPlane({ pointer }: { pointer: React.MutableRefObject<PointerRef> }) {
+function FlowingSilkPlane({ pointer, lite }: { pointer: React.MutableRefObject<PointerRef>; lite: boolean }) {
   const meshRef = useRef<THREE.Mesh>(null);
 
   const uniforms = useMemo(
@@ -93,7 +93,7 @@ function FlowingSilkPlane({ pointer }: { pointer: React.MutableRefObject<Pointer
 
   return (
     <mesh ref={meshRef} position={[0.4, -0.2, -1.6]} rotation={[-0.35, 0.1, -0.14]}>
-      <planeGeometry args={[12, 7.5, 56, 36]} />
+      <planeGeometry args={lite ? [12, 7.5, 30, 20] : [12, 7.5, 56, 36]} />
       <shaderMaterial
         uniforms={uniforms}
         vertexShader={vertexShader}
@@ -111,11 +111,13 @@ function FlowingSilkPlane({ pointer }: { pointer: React.MutableRefObject<Pointer
  */
 function GoldenZariParticles({
   pointer,
+  lite,
 }: {
   pointer: React.MutableRefObject<PointerRef>;
+  lite: boolean;
 }) {
   const pointsRef = useRef<THREE.Points>(null);
-  const count = 95;
+  const count = lite ? 55 : 110;
 
   const { positions, phases } = useMemo(() => {
     const pos = new Float32Array(count * 3);
@@ -127,7 +129,7 @@ function GoldenZariParticles({
       ph[i] = Math.random() * Math.PI * 2;
     }
     return { positions: pos, phases: ph };
-  }, []);
+  }, [count]);
 
   const uniforms = useMemo(
     () => ({
@@ -165,7 +167,7 @@ function GoldenZariParticles({
       pos.x += sin(uTime * 0.45 + aPhase) * 0.18;
 
       vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-      gl_PointSize = (18.0 / -mvPosition.z) * (0.7 + 0.3 * sin(uTime * 1.4 + aPhase));
+      gl_PointSize = (22.0 / -mvPosition.z) * (0.7 + 0.3 * sin(uTime * 1.4 + aPhase));
       vAlpha = 0.28 + 0.45 * (0.5 + 0.5 * sin(uTime * 1.3 + aPhase));
       gl_Position = projectionMatrix * mvPosition;
     }
@@ -238,20 +240,39 @@ function GoldFiligreeRings({
   );
 }
 
+/** On touch screens there is no mouse — let the scene drift gently by itself, or follow phone tilt. */
+function AutoDrift({ pointer, enabled }: { pointer: React.MutableRefObject<PointerRef>; enabled: boolean }) {
+  useFrame((state) => {
+    if (!enabled) return;
+    const t = state.clock.elapsedTime;
+    pointer.current.x = Math.sin(t * 0.35) * 0.6;
+    pointer.current.y = Math.cos(t * 0.27) * 0.4;
+  });
+  return null;
+}
+
 export default function HeroScene3D({
   pointer,
+  lite = false,
+  active = true,
+  autoDrift = false,
 }: {
   pointer: React.MutableRefObject<PointerRef>;
+  lite?: boolean;
+  active?: boolean;
+  autoDrift?: boolean;
 }) {
   return (
     <div className="pointer-events-none absolute inset-0 z-[2]" aria-hidden="true">
       <Canvas
-        dpr={[1, 1.75]}
-        camera={{ position: [0, 0, 4.6], fov: 45 }}
-        gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+        dpr={lite ? [1, 1.3] : [1, 1.75]}
+        frameloop={active ? "always" : "never"}
+        camera={{ position: [0, 0, lite ? 5.4 : 4.6], fov: 45 }}
+        gl={{ alpha: true, antialias: !lite, powerPreference: lite ? "low-power" : "high-performance" }}
       >
-        <FlowingSilkPlane pointer={pointer} />
-        <GoldenZariParticles pointer={pointer} />
+        <AutoDrift pointer={pointer} enabled={autoDrift} />
+        <FlowingSilkPlane pointer={pointer} lite={lite} />
+        <GoldenZariParticles pointer={pointer} lite={lite} />
         <GoldFiligreeRings pointer={pointer} />
       </Canvas>
     </div>

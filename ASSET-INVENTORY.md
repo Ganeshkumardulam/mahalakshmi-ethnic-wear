@@ -1,16 +1,31 @@
 # Asset inventory
 
-The site is a static HTML/CSS/JavaScript application with no package manifest or framework. Existing assets are kept at their current paths; the redesign reuses them rather than replacing the brand or product media.
+All media comes from Mahalakshmi Ethnic Wear's own videos and photos. Optimized copies live in `public/assets`; large originals stay in `raw-media/` (git-ignored).
 
-| Asset | Use | Notes |
+## Videos — `public/assets/videos/`
+
+Each reel has four web versions:
+
+| File | Used for | Notes |
 | --- | --- | --- |
-| `assets/mahalakshmi-mark.png` | Header, footer and favicon | User-provided round brand mark. |
-| `assets/mahalakshmi-brand-emblem.png` | Preserved original crest | Kept in the repository as the full brand emblem. |
-| `assets/kidswear-portrait-enhanced.png` | Kidswear collection card and editorial feature | The supplied kidswear photo; reused unchanged. |
-| `assets/videos/botiqakka-blue-saree.mp4` | Hero and video showcase | Supplied saree video, web-optimized copy. |
-| `assets/videos/boutique-akka-style.mp4` | Video showcase and collection imagery | Supplied boutique video, web-optimized copy. |
-| `assets/videos/dilrudha-edit.mp4` | Video showcase | Supplied kidswear video, web-optimized copy. |
-| `assets/videos/boutique-akka-moment.mp4` | Hero and video showcase | Supplied festive-wear video. |
-| `assets/videos/*-poster.jpg` | Video and collection previews | Still frames derived from the corresponding supplied videos. |
+| `<name>-loop.mp4` | Hero + reel previews | 7-second muted loop, 720p, ~1.5 MB |
+| `<name>-720.mp4` | Full-screen player on phones | 720p with sound |
+| `<name>-1080.mp4` | Full-screen player on desktop | 1080p with sound |
+| `<name>-poster.webp/.jpg` | Instant first frame | |
 
-The video gallery uses native MP4 playback controls. The hero uses a muted, inline video when motion is permitted, and falls back to its poster image when motion is reduced or video playback is unavailable.
+| Reel | Source |
+| --- | --- |
+| `botiqakka-blue-saree` | `raw-media/BOTIQAKKABLUESAREE.mp4` (original 1080p) |
+| `boutique-akka-style` | `raw-media/botiqakka 2ndvdo.mp4` (original 1080p) |
+| `dilrudha-edit` | `raw-media/DILRUDHA SONG.mp4` (original 1080p) |
+| `boutique-akka-moment` | Instagram copy — no original yet. Replace when one is available. |
+
+## Images — `public/assets/images/looks/`
+
+Still frames picked from the reels (sharpest frame in each moment), cleaned and sharpened. Each has `name.webp` (1080×1920) and `name-sm.webp` (540×960, used on phones). `kids-purple-portrait` is the supplied kidswear photo.
+
+To swap in a real product photo, keep the same file name (or edit `src/config/showcase.ts`).
+
+## Logo
+
+`public/assets/logo.webp/.png` (same logo, lightly sharpened), `icon-192.png`, `icon-512.png`, `apple-icon.png`, `og-image.jpg` (link preview for WhatsApp/Instagram shares).

@@ -6,3 +6,6 @@ out/
 .env*.local
 next-env.d.ts
 *.tsbuildinfo
+
+# Original camera files (large) — optimized copies live in public/assets
+raw-media/

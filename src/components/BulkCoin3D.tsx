@@ -5,6 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { siteConfig } from "@/config/siteConfig";
+import { useInView } from "@/hooks/useInView";
 
 function GoldEmblemCoin() {
   const coinRef = useRef<THREE.Group>(null);
@@ -56,10 +57,12 @@ function GoldEmblemCoin() {
 }
 
 export default function BulkCoin3D() {
+  const { ref, inView } = useInView<HTMLDivElement>("80px");
   return (
-    <div className="h-36 w-36 sm:h-44 sm:w-44" aria-hidden="true">
+    <div ref={ref} className="h-40 w-40 sm:h-44 sm:w-44" aria-hidden="true">
       <Canvas
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
+        frameloop={inView ? "always" : "never"}
         camera={{ position: [0, 0, 4.2], fov: 42 }}
         gl={{ alpha: true, antialias: true }}
       >

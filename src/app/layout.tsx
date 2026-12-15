@@ -30,12 +30,15 @@ export const metadata: Metadata = {
     title: "Mahalakshmi Ethnic Wear — Elegance Woven in Tradition",
     description:
       "Custom ethnic wear, thoughtful Maggam work and family styles from your Boutique Akka.",
-    images: [{ url: "/assets/logo.png", width: 710, height: 710 }],
+    images: [{ url: "/assets/og-image.jpg", width: 1200, height: 630 }],
     type: "website",
   },
   icons: {
-    icon: "/assets/logo.png",
-    apple: "/assets/logo.png",
+    icon: [
+      { url: "/assets/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/assets/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/assets/apple-icon.png",
   },
 };
 

@@ -4,11 +4,14 @@ import React, { useState } from "react";
 import { Preloader } from "@/components/Preloader";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { AboutSection } from "@/components/AboutSection";
-import { CollectionsSection } from "@/components/CollectionsSection";
+import { GoldTicker } from "@/components/GoldTicker";
+import { EditsArches } from "@/components/EditsArches";
+import { LookCoverflow } from "@/components/LookCoverflow";
+import { ColourFan } from "@/components/ColourFan";
 import { KidsSection } from "@/components/KidsSection";
+import { ReelArc } from "@/components/ReelArc";
+import { FilmWall } from "@/components/FilmWall";
 import { CraftSection } from "@/components/CraftSection";
-import { VideosSection } from "@/components/VideosSection";
 import { WhySection } from "@/components/WhySection";
 import { MarqueeBand } from "@/components/MarqueeBand";
 import { BulkSection } from "@/components/BulkSection";
@@ -25,18 +28,18 @@ export default function HomePage() {
       <Navbar />
       <main>
         <Hero />
-        <AboutSection />
-        <CollectionsSection onSelectInterest={setSelectedInterest} />
+        <GoldTicker />
+        <EditsArches onSelectInterest={setSelectedInterest} />
+        <LookCoverflow onSelectInterest={setSelectedInterest} />
+        <ColourFan />
         <KidsSection onSelectInterest={setSelectedInterest} />
+        <ReelArc />
+        <FilmWall />
         <CraftSection />
-        <VideosSection onSelectInterest={setSelectedInterest} />
         <WhySection />
         <MarqueeBand />
         <BulkSection onSelectInterest={setSelectedInterest} />
-        <ContactSection
-          selectedInterest={selectedInterest}
-          onInterestChange={setSelectedInterest}
-        />
+        <ContactSection selectedInterest={selectedInterest} onInterestChange={setSelectedInterest} />
         <VisitSection />
       </main>
       <Footer />
